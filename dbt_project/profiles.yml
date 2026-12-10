@@ -1,0 +1,7 @@
+ops_sla:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/ops_sla.duckdb
+      threads: 4
