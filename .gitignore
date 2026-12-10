@@ -1,0 +1,12 @@
+# Ambiente virtual
+.venv/
+
+# Arquivos de Banco local
+*.duckdb
+*.duckdb.wal
+
+# Pastas temporárias python
+__pycache__/
+target/
+dbt_packages/
+logs/
