@@ -10,3 +10,6 @@ __pycache__/
 target/
 dbt_packages/
 logs/
+
+# UUID anônimo de telemetria do dbt
+.user.yml
