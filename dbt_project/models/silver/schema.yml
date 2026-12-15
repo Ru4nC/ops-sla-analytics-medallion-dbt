@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: slv_equipes
+    columns:
+      - name: id_equipe
+        tests:
+          - unique
+          - not_null
+      - name: regional
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["Norte", "Sul", "Leste", "Oeste"]
+
+  - name: slv_ocorrencias
+    columns:
+      - name: id_ocorrencia
+        tests:
+          - unique
+          - not_null
+      - name: regional
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["Norte", "Sul", "Leste", "Oeste"]
+      - name: fl_data_invalida
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0,1]
+      - name: fl_custo_invalido
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0,1]
