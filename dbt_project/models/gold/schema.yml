@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: dim_equipes
+    columns:
+      - name: id_equipe
+        tests:
+          - unique
+          - not_null
+  
+  - name: dim_calendario
+    columns:
+      - name: id_data
+        tests:
+          - unique
+          - not_null
+  
+  - name: fct_ocorrencias_sla
+    columns:
+      - name: id_ocorrencia
+        tests:
+          - unique
+          - not_null
+      - name: id_equipe
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_equipes')
+                field: id_equipe
+      - name: id_data_abertura
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_calendario')
+                field: id_data
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["Concluído", "Em Atendimento", "Cancelado"]
